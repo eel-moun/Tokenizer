@@ -1,0 +1,18 @@
+{
+  "name": "tokenizer-42",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fixed-supply SPL token (Token-2022) for the 42 Tokenizer project",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "create-token": "tsx src/create-token.ts",
+    "verify": "tsx src/verify.ts",
+    "transfer": "tsx src/transfer.ts",
+    "balance": "tsx src/balance.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts"
+  }
+}
