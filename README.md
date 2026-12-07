@@ -8,8 +8,11 @@ A fixed-supply token on Solana, built for the 42 "Tokenizer" project.
 |---|---|
 | Network | Solana devnet |
 | Name / ticker | 42eel-moun / 42EL |
-| Mint address ("contract address") | _not deployed yet_ |
-| Explorer | _not deployed yet_ |
+| Mint address ("contract address") | `GN3oKZZxJ9k4MNMSK1waSG16EfoqVM9jsS6pzxBoUaJG` |
+| Token program | Token-2022 (`TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb`) |
+| Total supply | 42,000,000 42EL, fixed |
+| Explorer | [Solana Explorer](https://explorer.solana.com/address/GN3oKZZxJ9k4MNMSK1waSG16EfoqVM9jsS6pzxBoUaJG?cluster=devnet) · [Solscan](https://solscan.io/token/GN3oKZZxJ9k4MNMSK1waSG16EfoqVM9jsS6pzxBoUaJG?cluster=devnet) |
+| Creation transaction | [view](https://explorer.solana.com/tx/5wfxvZpwTvitfy8fHX46UMbaPjDxEKfW7UonTitY7CD5VP2bXGJJy5BWMzD8UNZcppTczRm5NeahEExFYWdqmC2b?cluster=devnet) |
 
 ## Repository layout
 

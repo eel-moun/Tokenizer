@@ -2,6 +2,7 @@
  * End-to-end tests against a local validator.
  *
  * Start one first, in another terminal:  solana-test-validator --reset
+ * To run against another test network instead, set TEST_RPC_URL.
  *
  * The tests create a real token on that local chain, then try to break each
  * security promise (mint more, freeze, rename) and expect the chain to refuse.
@@ -28,7 +29,10 @@ import { createFixedSupplyToken, type CreatedToken } from "../src/create-token.j
 import { transferTokens } from "../src/transfer.js";
 import { verifyToken } from "../src/verify.js";
 
-const connection = new Connection("http://127.0.0.1:8899", "confirmed");
+const connection = new Connection(
+  process.env.TEST_RPC_URL ?? "http://127.0.0.1:8899",
+  "confirmed",
+);
 const owner = Keypair.generate();
 const totalSupplyInBaseUnits =
   TOKEN_CONFIG.totalSupply * 10n ** BigInt(TOKEN_CONFIG.decimals);
@@ -39,7 +43,7 @@ before(async () => {
   // Fund a throwaway owner with test SOL, then create the token once.
   const airdropSignature = await connection.requestAirdrop(
     owner.publicKey,
-    2 * LAMPORTS_PER_SOL,
+    LAMPORTS_PER_SOL,
   );
   const latestBlockhash = await connection.getLatestBlockhash();
   await connection.confirmTransaction({

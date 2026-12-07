@@ -25,8 +25,10 @@ npm install
 ```sh
 solana-keygen new                # writes ~/.config/solana/id.json
 solana config set --url devnet
-solana airdrop 1                 # rate-limited; retry later or use https://faucet.solana.com
+solana address                   # prints the wallet address to fund
 ```
+
+Devnet no longer hands out test SOL from the command line (`solana airdrop` answers "The RPC faucet is closed on this cluster"). Paste the wallet address into the web faucet at https://faucet.solana.com instead. Deployment costs well under 0.1 SOL.
 
 The keypair stays outside the repository. Never commit it.
 
