@@ -4,7 +4,6 @@ Everything needed to deploy the token on Solana **devnet**. No real money is inv
 
 | File | Purpose |
 |---|---|
-| `.env.example` | The environment variables the scripts read |
 | `metadata.json` | Off-chain description the token's URI points to |
 | `deployed.json` | Written by the deployment: network, mint address, transaction |
 
@@ -43,7 +42,7 @@ cd code && npm test              # terminal 2
 
 The URI in `code/src/config.ts` points to `deployment/metadata.json` on the `main` branch of the GitHub repository. Make sure the repository is pushed and public, and that the URL opens in a browser.
 
-This value is written on-chain and is final. To use another URL, set `TOKEN_METADATA_URI` before deploying.
+This value is written on-chain and is final. To use another URL, change it in `config.ts` before deploying.
 
 ## 5. Deploy
 

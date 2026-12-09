@@ -8,10 +8,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "create-token": "tsx src/create-token.ts",
-    "verify": "tsx src/verify.ts",
-    "transfer": "tsx src/transfer.ts",
-    "balance": "tsx src/balance.ts",
+    "create-token": "tsx src/cli.ts create",
+    "verify": "tsx src/cli.ts verify",
+    "balance": "tsx src/cli.ts balance",
+    "transfer": "tsx src/cli.ts transfer",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts"
   },

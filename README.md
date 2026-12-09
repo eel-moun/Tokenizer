@@ -18,8 +18,8 @@ A fixed-supply token on Solana, built for the 42 "Tokenizer" project.
 
 | Folder | Content |
 |---|---|
-| [`code/`](code) | Commented TypeScript that creates, verifies and uses the token, plus tests |
-| [`deployment/`](deployment) | Deployment runbook, environment template, metadata, deployment record |
+| [`code/`](code) | Commented TypeScript that creates, verifies and uses the token, plus tests. Three files: `config.ts` (settings), `token.ts` (the logic), `cli.ts` (the commands) |
+| [`deployment/`](deployment) | Deployment runbook, metadata, deployment record |
 | [`documentation/`](documentation) | [Whitepaper](documentation/whitepaper.md), [usage guide](documentation/usage.md), [security model](documentation/security.md) |
 
 ## Choices and reasons

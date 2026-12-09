@@ -1,57 +1,56 @@
-# Security model
+# Modèle de sécurité
 
-## Principle
+## Principe
 
-The safest privilege is one that no longer exists. After deployment, nobody, including the owner, holds any power over the token.
+Le privilège le plus sûr est celui qui n'existe plus. Après le déploiement, personne, pas même le propriétaire, ne détient de pouvoir sur le token.
 
-## Ownership and privileges
+## Propriété et privilèges
 
-A Solana token has up to three privileged roles. Here is what happens to each.
+Un token Solana peut comporter jusqu'à quatre rôles privilégiés. Voici ce que devient chacun d'eux.
 
-| Privilege | What it would allow | State after deployment |
+| Privilège | Ce qu'il permettrait | État après le déploiement |
 |---|---|---|
-| Mint authority | Creating new tokens | Revoked |
-| Freeze authority | Blocking any holder's account | Never set |
-| Metadata update authority | Changing name, ticker or URI | Revoked |
-| Metadata pointer authority | Redirecting where metadata is read from | Never set |
+| Autorité de mint | Créer de nouveaux tokens | Révoquée |
+| Autorité de gel (freeze) | Bloquer le compte de n'importe quel détenteur | Jamais définie |
+| Autorité de mise à jour des métadonnées | Changer le nom, le ticker ou l'URI | Révoquée |
+| Autorité du pointeur de métadonnées | Rediriger l'endroit où les métadonnées sont lues | Jamais définie |
 
-Revocation is permanent: the token program offers no way to restore an authority once it is set to none.
+La révocation est définitive : le programme de tokens n'offre aucun moyen de rétablir une autorité une fois qu'elle a été supprimée.
 
-## Atomic deployment
+## Déploiement atomique
 
-Creation, minting and revocation are one transaction. Solana applies a transaction entirely or not at all, so the token is never observable in a state where someone could still mint.
+La création, le mint et la révocation forment une seule transaction. Solana applique une transaction entièrement ou pas du tout : le token n'est donc jamais observable dans un état où quelqu'un pourrait encore en créer.
 
-## No custom on-chain code
+## Aucun code on-chain personnalisé
 
-The project deploys no program of its own. The token is handled by Solana's Token-2022 program, which is public and has been audited. Consequences:
+Le projet ne déploie aucun programme qui lui soit propre. Le token est géré par le programme Token-2022 de Solana, qui est public et a été audité. Conséquences :
 
-- No custom logic that could contain a bug or a backdoor.
-- No program upgrade authority to protect.
-- The code under review is the off-chain scripts in `code/`, which only build standard instructions.
+- Aucune logique personnalisée qui pourrait contenir un bug ou une porte dérobée.
+- Aucune autorité de mise à jour de programme à protéger.
+- Le code soumis à la revue est constitué des scripts off-chain du dossier `code/`, qui ne font que construire des instructions standard.
 
-## Key management
+## Gestion des clés
 
-- The owner keypair is stored outside the repository (`~/.config/solana/id.json` by default) and `.gitignore` blocks keypair files.
-- The mint's own keypair is generated in memory, used once to sign the creation, and discarded. It grants no power afterwards.
-- After deployment the owner key controls only the tokens it still holds, like any other holder's key.
+- La paire de clés du propriétaire est stockée hors du dépôt (`~/.config/solana/id.json`) et le `.gitignore` bloque les fichiers de clés.
+- La paire de clés du mint est générée en mémoire, utilisée une seule fois pour signer la création, puis abandonnée. Elle ne donne aucun pouvoir par la suite.
+- Après le déploiement, la clé du propriétaire ne contrôle que les tokens qu'il détient encore, comme la clé de n'importe quel autre détenteur.
 
-## Safeguards in the scripts
+## Garde-fous dans les scripts
 
-- **Test networks only.** The scripts accept `devnet` and `localnet` and refuse anything else, so real funds cannot be spent by mistake.
-- **No accidental redeployment.** `create-token` stops if `deployment/deployed.json` already exists.
-- **Checked transfers.** Transfers state the mint and decimals, and the program rejects a mismatch.
-- **Integer amounts.** Amounts are handled as integers, never as floating-point numbers, so nothing is rounded.
-- **Name rule enforced.** Creation fails if the name does not contain `42`.
+- **Devnet uniquement.** Les commandes se connectent au devnet et à rien d'autre : il est impossible de dépenser de l'argent réel par erreur. Les tests utilisent une chaîne locale.
+- **Pas de redéploiement accidentel.** `create-token` s'arrête si `deployment/deployed.json` existe déjà.
+- **Transferts vérifiés.** Chaque transfert précise le mint et le nombre de décimales, et le programme le rejette en cas d'incohérence.
+- **Montants entiers.** Les montants sont manipulés comme des entiers, jamais comme des nombres à virgule flottante : rien n'est arrondi.
 
-## How to verify the claims
+## Comment vérifier ces affirmations
 
-- `npm run verify` reads the chain and checks each line of the table above, plus supply and name.
-- `npm test` creates a token on a local validator, then attempts to mint more, freeze an account and rename the token. Each attempt must be refused.
-- An explorer shows the mint and freeze authorities directly on the token's page.
+- `npm run verify` lit la chaîne et contrôle chaque ligne du tableau ci-dessus, ainsi que la quantité totale et le nom.
+- `npm test` crée un token sur un validateur local, puis tente d'en créer davantage, de geler un compte et de renommer le token. Chaque tentative doit être refusée.
+- Un explorateur affiche les autorités de mint et de gel directement sur la page du token.
 
-## Known limits
+## Limites connues
 
-- **Single owner key.** There is no multisig. If the owner key leaks, the tokens it still holds can be stolen. The token's rules (supply, name, no freezing) cannot be affected.
-- **Off-chain metadata file.** The URI itself is fixed on-chain, but the JSON file it points to is hosted in the git repository and could be edited there. The on-chain name and ticker cannot.
-- **Wallet support.** Token-2022 tokens need a wallet or explorer that supports that program.
-- **Devnet.** Devnet is a test network that its operators can reset; it gives no permanence guarantee.
+- **Une seule clé propriétaire.** Il n'y a pas de multisig. Si la clé du propriétaire fuit, les tokens qu'il détient encore peuvent être volés. Les règles du token (quantité, nom, absence de gel) ne peuvent pas être modifiées.
+- **Fichier de métadonnées off-chain.** L'URI est figée on-chain, mais le fichier JSON vers lequel elle pointe est hébergé dans le dépôt git et pourrait y être modifié. Le nom et le ticker inscrits on-chain ne le peuvent pas.
+- **Compatibilité des portefeuilles.** Les tokens Token-2022 nécessitent un portefeuille ou un explorateur qui prend en charge ce programme.
+- **Devnet.** Le devnet est un réseau de test que ses opérateurs peuvent réinitialiser ; il n'offre aucune garantie de permanence.

@@ -1,48 +1,47 @@
-# Using the token
+# Utiliser le token
 
-All commands run from the `code` folder. Deployment itself is covered in [`deployment/README.md`](../deployment/README.md).
+Toutes les commandes se lancent depuis le dossier `code`. Le déploiement lui-même est décrit dans [`deployment/README.md`](../deployment/README.md).
 
-## Setup
+## Installation
 
 ```sh
 cd code
 npm install
-export SOLANA_CLUSTER=devnet     # or localnet
 ```
 
-The scripts find the token through `deployment/deployed.json`. To target another mint, set `MINT_ADDRESS`.
+Les commandes s'adressent toujours au devnet. Elles trouvent le token grâce à `deployment/deployed.json` et la clé du propriétaire dans `~/.config/solana/id.json`.
 
-## Commands
+## Commandes
 
-| Command | What it does | Needs the owner key |
+| Commande | Ce qu'elle fait | Nécessite la clé du propriétaire |
 |---|---|---|
-| `npm run create-token` | Creates the token, mints the supply, revokes all authorities | Yes |
-| `npm run verify` | Checks supply, name and that every authority is revoked | No |
-| `npm run balance -- [wallet]` | Shows a wallet's balance (the owner's by default) | No, if a wallet is given |
-| `npm run transfer -- <wallet> <amount>` | Sends tokens from the owner to a wallet | Yes |
-| `npm test` | Runs the test suite against a local validator | No |
+| `npm run create-token` | Crée le token, émet la quantité totale, révoque toutes les autorités | Oui |
+| `npm run verify` | Vérifie la quantité totale, le nom et la révocation de chaque autorité | Non |
+| `npm run balance -- [portefeuille]` | Affiche le solde d'un portefeuille (celui du propriétaire par défaut) | Non, si un portefeuille est indiqué |
+| `npm run transfer -- <portefeuille> <montant>` | Envoie des tokens du propriétaire vers un portefeuille | Oui |
+| `npm test` | Lance la suite de tests sur un validateur local | Non |
 
-## A minimal demonstration
+## Une démonstration minimale
 
 ```sh
-npm run verify                              # every check prints PASS
-npm run balance                             # owner holds the supply
-solana-keygen new --no-bip39-passphrase -o /tmp/friend.json   # a second wallet
+npm run verify                              # chaque contrôle affiche PASS
+npm run balance                             # le propriétaire détient toute la quantité
+solana-keygen new --no-bip39-passphrase -o /tmp/friend.json   # un second portefeuille
 npm run transfer -- "$(solana-keygen pubkey /tmp/friend.json)" 42
-npm run balance -- "$(solana-keygen pubkey /tmp/friend.json)" # shows 42 42EL
+npm run balance -- "$(solana-keygen pubkey /tmp/friend.json)" # affiche 42 42EL
 ```
 
-## Receiving tokens in a wallet app
+## Recevoir des tokens dans une application de portefeuille
 
-Switch the wallet (for example Phantom or Solflare) to **devnet**, then give the sender your wallet address. The sender's transfer creates your token account automatically.
+Basculez le portefeuille (par exemple Phantom ou Solflare) sur le **devnet**, puis donnez votre adresse à l'expéditeur. Son transfert crée automatiquement votre compte de tokens.
 
-## Vocabulary for readers coming from Ethereum
+## Vocabulaire pour les lecteurs venant d'Ethereum
 
-| Ethereum / BNB Chain | Solana equivalent here |
+| Ethereum / BNB Chain | Équivalent Solana ici |
 |---|---|
-| ERC-20 / BEP-20 standard | SPL token standard |
-| Token contract address | Mint address |
-| `owner` / `onlyOwner` privileges | Mint, freeze and metadata update authorities |
-| Renouncing ownership | Setting those authorities to none |
+| Standard ERC-20 / BEP-20 | Standard de token SPL |
+| Adresse du contrat du token | Adresse du mint |
+| Privilèges `owner` / `onlyOwner` | Autorités de mint, de gel et de mise à jour des métadonnées |
+| Renoncer à la propriété | Supprimer ces autorités |
 | Testnet | Devnet |
 | Etherscan / BscScan | Solana Explorer / Solscan |
